@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# System
+.DS_Store
+Thumbs.db
+
+# Odoo Configuration & Environment (JANGAN PERNAH UPLOAD INI)
+.env
+odoo.conf
+odoo-server.conf
+
+# Logs
+*.log

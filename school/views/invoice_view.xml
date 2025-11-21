@@ -1,0 +1,65 @@
+<odoo>
+    <record id="action_school_invoice" model="ir.actions.act_window">
+        <field name="name">Tagihan Siswa</field>
+        <field name="res_model">school.invoice</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_school_invoice" name="Tagihan SPP" parent="menu_school_classroom_category" action="action_school_invoice"/>
+
+    <record id="view_school_invoice_tree" model="ir.ui.view">
+        <field name="name">school.invoice.tree</field>
+        <field name="model">school.invoice</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="student_id"/>
+                <field name="amount"/>
+                <field name="state" widget="badge" decoration-success="state == 'paid'" decoration-info="state == 'draft'"/>
+            </tree>
+        </field>
+    </record>
+    
+    <record id="view_school_invoice_form" model="ir.ui.view">
+        <field name="name">school.invoice.form</field>
+        <field name="model">school.invoice</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_paid" 
+                            string="Bayar Lunas" 
+                            type="object" 
+                            class="oe_highlight" 
+                            invisible="state == 'paid'"/>
+
+                    <button name="action_print_receipt" 
+                            string="Cetak Kwitansi" 
+                            type="object" 
+                            class="btn-primary" 
+                            invisible="state != 'paid'"/>
+
+                    <field name="state" widget="statusbar"/>
+                </header>
+
+                <sheet>
+                    <widget name="web_ribbon" title="LUNAS" bg_color="bg-success" invisible="state != 'paid'"/>
+                    
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="student_id" readonly="state == 'paid'"/>
+                            <field name="date_invoice" readonly="state == 'paid'"/>
+                        </group>
+                        <group>
+                            <field name="amount" readonly="state == 'paid'" widget="monetary"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

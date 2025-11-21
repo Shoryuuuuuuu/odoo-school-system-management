@@ -1,0 +1,64 @@
+<odoo>
+    <record id="action_report_teacher" model="ir.actions.report">
+        <field name="name">Laporan Detail Guru</field>
+        <field name="model">school.teacher</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">school.report_teacher_template</field>
+        <field name="report_file">school.report_teacher_template</field>
+        <field name="binding_model_id" ref="model_school_teacher"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_teacher_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="guru">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 class="text-center">Laporan Data Guru</h2>
+                        <div class="row mt-4 mb-4">
+                            <div class="col-6">
+                                <strong>Nama Guru:</strong> <span t-field="guru.name"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Telepon:</strong> <span t-field="guru.phone"/>
+                            </div>
+                        </div>
+                        <p><strong>Alamat:</strong> <span t-field="guru.address"/></p>
+
+                        <br/>
+                        
+                        <h4>Daftar Siswa yang Diajar</h4>
+                        <table class="table table-bordered table-sm">
+                            <thead>
+                                <tr class="bg-light">
+                                    <th>No</th>
+                                    <th>Nama Siswa</th>
+                                    <th>NIS</th>
+                                    <th>Kelas</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="no_urut" t-value="1"/>
+                                
+                                <t t-foreach="guru.classroom_ids" t-as="kelas">
+                                    <tr t-foreach="kelas.student_id" t-as="siswa">
+                                        <td><span t-esc="no_urut"/></td>
+                                        <td><span t-field="siswa.name"/></td>
+                                        <td><span t-field="siswa.nis"/></td>
+                                        <td><span t-field="kelas.name"/></td>
+                                        
+                                        <t t-set="no_urut" t-value="no_urut + 1"/>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                        
+                        <div class="text-end mt-3">
+                            <strong>Total Siswa: </strong> <span t-field="guru.student_count"/>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

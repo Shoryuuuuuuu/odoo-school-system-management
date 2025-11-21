@@ -1,0 +1,132 @@
+<odoo>
+    <record id="action_report_invoice_receipt" model="ir.actions.report">
+        <field name="name">Kwitansi Pembayaran</field>
+        <field name="model">school.invoice</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">school.report_invoice_receipt_template</field>
+        <field name="report_file">school.report_invoice_receipt_template</field>
+        <field name="binding_model_id" ref="model_school_invoice"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="school.paperformat_receipt_landscape"/>
+    </record>
+
+    <template id="report_invoice_receipt_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <div class="page" style="font-family: Arial, sans-serif; font-size: 12px; color: black;">
+                        
+                        <div class="row">
+                            <div class="col-2 text-center">
+                                <img src="/web/static/img/logo.png" style="max-height: 80px;"/>
+                            </div>
+                            <div class="col-10">
+                                <h4 style="margin:0; font-weight:bold; font-size: 18px;">SMK PENDA 2 KARANGANYAR</h4>
+                                <p style="margin:0;">Jl. Lawu, Harjosari, Popongan, Karanganyar, Jawa Tengah</p>
+                                <p style="margin:0;">Telp. 0271-494 787 | Web: www.smkpenda2.wordpress.com | Email: penda2kra@yahoo.co.id</p>
+                            </div>
+                        </div>
+                        
+                        <div style="border-bottom: 3px double black; margin-top: 10px; margin-bottom: 10px;"></div>
+
+                        <div class="text-center mb-3">
+                            <h5 style="font-weight:bold;">BUKTI PEMBAYARAN SISWA</h5>
+                        </div>
+
+                        <div class="row mb-2">
+                            <div class="col-6">
+                                <table class="table table-borderless table-sm" style="margin-bottom:0;">
+                                    <tr>
+                                        <td style="width: 100px; padding:0;">NO TRANS</td>
+                                        <td style="padding:0;">: <span t-field="o.name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding:0;">TANGGAL</td>
+                                        <td style="padding:0;">: <span t-field="o.date_invoice"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding:0;">JAM CETAK</td>
+                                        <td style="padding:0;">: <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%H:%M:%S')"/></td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-borderless table-sm" style="margin-bottom:0;">
+                                    <tr>
+                                        <td style="width: 100px; padding:0;">NIS</td>
+                                        <td style="padding:0;">: <span t-field="o.student_id.nis"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding:0;">NAMA SISWA</td>
+                                        <td style="padding:0;">: <span t-field="o.student_id.name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding:0;">KELAS</td>
+                                        <td style="padding:0;">: <span t-field="o.student_id.classroom_id.name"/></td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div style="border-top: 2px solid black; margin-bottom: 5px;"></div>
+
+                        <table class="table table-sm" style="width: 100%;">
+                            <thead>
+                                <tr style="border-bottom: 1px solid black;">
+                                    <th style="width: 5%; font-weight:bold;">No.</th>
+                                    <th style="font-weight:bold;">Keterangan Pembayaran</th>
+                                    <th style="width: 25%; font-weight:bold;" class="text-end">Jumlah (Rp.)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1.</td>
+                                    <td>Pembayaran SPP Sekolah</td>
+                                    <td class="text-end">
+                                        <span t-field="o.amount" t-options='{"widget": "float", "precision": 2}'/>
+                                    </td>
+                                </tr>
+                                <tr><td>2.</td><td></td><td></td></tr>
+                                <tr><td>3.</td><td></td><td></td></tr>
+                            </tbody>
+                        </table>
+                        
+                        <div style="border-top: 1px solid black; margin-bottom: 5px;"></div>
+
+                        <div class="row">
+                            <div class="col-7">
+                                <strong>Terbilang :</strong>
+                                <br/>
+                                <i>
+                                    <span t-esc="o.env.company.currency_id.amount_to_text(o.amount)"/>
+                                </i>
+                            </div>
+                            <div class="col-5">
+                                <div class="d-flex justify-content-between align-items-center" style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 5px 0;">
+                                    <strong>Grand Total :</strong>
+                                    <strong>
+                                        <span t-field="o.amount" t-options='{"widget": "monetary", "display_currency": o.env.company.currency_id}'/>
+                                    </strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-6">
+                                <p style="font-size: 10px;">Catatan :</p>
+                                <p style="font-size: 10px; margin:0;">- Disimpan sebagai bukti pembayaran yang SAH.</p>
+                                <p style="font-size: 10px; margin:0;">- Uang yang sudah dibayarkan tidak dapat diminta kembali.</p>
+                            </div>
+                            <div class="col-6 text-center">
+                                <p>Karanganyar, <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d %B %Y')"/></p>
+                                <p>Yang Menerima,</p>
+                                <br/><br/>
+                                <p>Widiya Nanda Gardhea Putri, S.Pd</p> </div>
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

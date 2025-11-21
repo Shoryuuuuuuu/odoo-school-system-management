@@ -1,0 +1,46 @@
+<odoo>
+    <record id="action_school_teacher" model="ir.actions.act_window">
+        <field name="name">Teachers</field>
+        <field name="res_model">school.teacher</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_school_root" name="School Management" sequence="10"/>
+    <menuitem id="menu_school_teacher_category" name="Teachers" parent="menu_school_root" action="action_school_teacher" sequence="1"/>
+    <menuitem id="menu_school_teacher_action" name="Manage Teachers" parent="menu_school_teacher_category" action="action_school_teacher"/>
+    <record id="view_school_teacher_form" model="ir.ui.view">
+        <field name="name">school.teacher.form</field>
+        <field name="model">school.teacher</field>
+        <field name="arch" type="xml">
+            <form string="Teacher">
+                <header>
+                    <button name="action_toggle_students"
+                            string="Ganti Status Siswa"
+                            type="object"
+                            class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="address"/>
+                        <field name="phone"/>
+                        <field name="student_count" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_school_teacher_tree" model="ir.ui.view">
+        <field name="name">school.teacher.tree</field>
+        <field name="model">school.teacher</field>
+        <field name="arch" type="xml">
+            <tree string="Teachers">
+                <field name="name"/>
+                <field name="address"/>
+                <field name="phone"/>
+                <field name="student_count" readonly="1"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

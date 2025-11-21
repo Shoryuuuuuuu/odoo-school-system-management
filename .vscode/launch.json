@@ -1,0 +1,22 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Odoo 17",
+            "type": "python",
+            "request": "launch",
+            "stopOnEntry": false,
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "python": "C:/Program Files/Odoo 17.0.20251120/python/python.exe",
+            "program": "C:/Program Files/Odoo 17.0.20251120/server/odoo-bin",
+            "cwd": "C:/Program Files/Odoo 17.0.20251120/server",
+            "args": [
+                "-c",
+                "C:/Program Files/Odoo 17.0.20251120/server/odoo.conf",
+                // "--database=Beebee-Enterprise",
+                // "-u", "base_beebee"
+            ]
+        }
+    ]
+}
